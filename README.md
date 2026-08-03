@@ -10,7 +10,7 @@ Includes load animations with FOUC prevention, scroll animations, a SplitText br
 
 ## How this fits with the Custom Code Dev Workflow
 
-Read **DemandFlow — Custom Code Dev Workflow** first if you haven't. It covers the setup that applies to every project we build: VSCode → GitHub → Cloudflare Pages for deploys, and Requestly for local development against a live Webflow page.
+Read **[DemandFlow — Custom Code Dev Workflow](https://app.clickup.com/9015007933/v/dc/8cnc6nx-41275/8cnc6nx-23295)** first if you haven't. It covers the setup that applies to every project we build: VSCode → GitHub → Cloudflare Pages for deploys, and Requestly for local development against a live Webflow page.
 
 This repo is a pre-built version of what that doc has you create by hand. Specifically:
 
