@@ -8,43 +8,85 @@ Includes load animations with FOUC prevention, scroll animations, a SplitText br
 
 ---
 
+## How this fits with the Custom Code Dev Workflow
+
+Read **DemandFlow — Custom Code Dev Workflow** first if you haven't. It covers the setup that applies to every project we build: VSCode → GitHub → Cloudflare Pages for deploys, and Requestly for local development against a live Webflow page.
+
+This repo is a pre-built version of what that doc has you create by hand. Specifically:
+
+| In the workflow doc | With this starter |
+| --- | --- |
+| **Creating a New Project From Scratch**, steps 1–5 (scaffold, Vite config, npm scripts, entry file, .gitignore) | Skip. **Use this template** gives you all of it, plus the animation system. |
+| Step 6 onward (push to GitHub, connect Cloudflare Pages, add the script tag) | Follow exactly as written. |
+| Setting Up Requestly, Daily Development Workflow, Deploying to Production, Troubleshooting | Follow exactly as written. Nothing here changes them. |
+
+Everything else in that doc — file structure, `public/` for CSS, coding conventions, the `data-*` selector rule — this repo already follows.
+
+**One deliberate difference.** The workflow doc says to load libraries like GSAP from a CDN in Webflow and use them as globals. This starter bundles GSAP and Lenis into `main.js` via npm instead, so the animation system is self-contained and version-locked per project. **Don't add the GSAP CDN script tag in Webflow** — you'd load a second copy of GSAP, and the plugins would register against the wrong instance. If a project needs other libraries (Swiper, Finsweet), the CDN-and-globals approach in the workflow doc is still fine for those.
+
+---
+
 ## Quick start
+
+1. **Use this template** on GitHub → new private repo for the project.
+2. Clone it, then:
 
 ```bash
 npm install
-npm run dev
 ```
 
-Then in Webflow, **Project Settings → Custom Code → Footer**:
+3. Connect Cloudflare Pages (workflow doc, step 7). Build command `npm run build`, output directory `dist`.
+4. Add both tags in Webflow (below).
+5. Set up two Requestly rules (below), then `npm run dev`.
+
+## Webflow setup
+
+**Project Settings → Custom Code → Footer**, or **Page Settings → Before `</body>`**. The stylesheet must come before the script:
 
 ```html
-<script type="module" src="http://localhost:5173/src/main.js"></script>
+<link rel="stylesheet" href="https://project-name.pages.dev/styles.css">
+<script src="https://project-name.pages.dev/main.js"></script>
 ```
 
-Publish to your staging domain and the Webflow site now runs your local file with hot reload. (`http://localhost` is exempt from mixed-content blocking, so this works on an `https` `.webflow.io` domain.)
+These URLs assume Cloudflare Pages, per the workflow doc — `project-name` is your Pages project. Hosting elsewhere, swap the origin; the paths (`/main.js`, `/styles.css`) stay the same.
+
+Both tags are required. `styles.css` hides load-animated elements so they don't flash in before animating; `main.js` reveals and animates them.
+
+## Local development
+
+Two Requestly redirect rules, one per file:
+
+| If request URL contains | Redirect to |
+| --- | --- |
+| `project-name.pages.dev/main.js` | `http://localhost:5173/src/main.js` |
+| `project-name.pages.dev/styles.css` | `http://localhost:5173/styles.css` |
+
+The JS rule points at `/src/` because Vite serves source from there; the CSS rule points at the root because `public/` files are served from `/`. Group both in a per-project folder so you can toggle them together, and keep them off when you're not actively developing. Full detail in the workflow doc.
+
+Then `npm run dev` and open the Webflow page in Chrome.
 
 ## Going live
 
 ```bash
-npm run build
+git add . && git commit -m "feat: hero scroll animations" && git push
 ```
 
-Produces `dist/main.js` — a single self-contained IIFE with GSAP and Lenis bundled in. At ~143 kB it won't fit in Webflow's custom code field, so it has to be hosted:
+Cloudflare Pages rebuilds and deploys in ~30–60 seconds, same URL. `dist/` stays gitignored — Cloudflare builds from source, so there's never a build artifact to commit.
 
-- **jsDelivr** — un-ignore `dist/` in [.gitignore](.gitignore), commit the build, tag a release, then reference `https://cdn.jsdelivr.net/gh/<org>/<repo>@<tag>/dist/main.js`. Always pin the tag; `@latest` is cached hard and can't be rolled back quickly.
-- **Cloudflare Pages / Netlify** — drag `dist/` in, use the resulting URL. Better if you'd rather not commit build output.
+`npm run build` locally is only for checking the bundle before you push.
 
-Swap the footer script tag to the hosted URL before the client's domain goes live.
+## Styles
 
-## Required CSS
-
-Load animations rely on elements starting hidden. Add this to Webflow's site-wide custom code (or an embed) — without it, content flashes in its untweened position before animating:
+[public/styles.css](public/styles.css) holds the two rules the load animations depend on:
 
 ```css
 [data-anim-load] { visibility: hidden; }
+[data-fouc-prevent] { visibility: visible !important; }
 ```
 
-The JS reveals these once webfonts have loaded. Nothing else is required — SplitText generates its own mask wrappers with the right `overflow`.
+The JS reveals `[data-anim-load]` elements once webfonts have loaded, which is what prevents the flash of unstyled text. Nothing else is required — SplitText generates its own mask wrappers with the right `overflow`.
+
+Project-specific CSS can go in this same file. It's copied to `dist/` as-is, not bundled or processed.
 
 ---
 
@@ -61,7 +103,7 @@ Run once on page load.
 | `data-anim-load="fade"` | Opacity only, no movement. |
 | `data-anim-load="children-fade"` | Fades direct children in sequence. |
 | `data-anim-load-delay="0.4"` | Extra delay in seconds, added to the element's own timing. |
-| `data-fouc-prevent` | Skips the auto-reveal. Use when you're handling visibility yourself. |
+| `data-fouc-prevent` | Opts out of being hidden — the element is visible from the first paint and never animates in. |
 
 ### Scroll animations
 
@@ -136,11 +178,15 @@ Then add the attribute to the tables above so the rest of the team can find it.
 
 ## Gotchas
 
+**If `main.js` fails to load, animated content stays invisible.** The stylesheet hides it and the JS is what reveals it. So the usual Requestly mistake — rules toggled on with no dev server running — doesn't fail quietly here, it blanks the page's content. Check that first when a page looks empty, then check the Network tab for a failed `main.js`.
+
+**Don't load GSAP from a CDN in Webflow.** It's bundled in `main.js`. A second copy breaks plugin registration.
+
 **Lenis only runs on `(pointer: fine)`.** It's never instantiated on touch devices — `lenis` is `null` there. Anything you write that touches it needs `lenis?.resize()`, not `lenis.resize()`.
 
 **`initTextSplit()` runs last, deliberately.** It dispatches `splitReady`, so every listener has to be attached before it fires. If you add a new split-based animation module, call it before `initTextSplit()` in the init block.
 
-**Everything text-related waits on `document.fonts.ready.`** Lines are measured against real webfont metrics, so splitting earlier would break at the wrong points.
+**Everything text-related waits on `document.fonts.ready`.** Lines are measured against real webfont metrics, so splitting earlier would break at the wrong points.
 
 **A `lines`/`words` animation without a matching `data-split` silently does nothing.** The element gets revealed by the FOUC pass and then just sits there — no error. First thing to check when an animation doesn't fire.
 
