@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DemandFlow Motion: demo</title>
+
+  <!-- 1. Head snippet: hide [data-motion] until set up, never longer than 2.5s -->
+  <script>document.documentElement.classList.add("motion-loading");setTimeout(function(){document.documentElement.classList.remove("motion-loading")},2500)</script>
+  <link rel="stylesheet" href="../public/motion.css">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { font: 18px/1.5 system-ui, sans-serif; color: #111; background: #f4f2ee; }
+    section { min-height: 90vh; padding: 12vh 8vw; border-top: 1px solid #0001; }
+    h1 { font-size: clamp(48px, 9vw, 120px); line-height: 1; letter-spacing: -0.03em; }
+    h2 { font-size: clamp(36px, 5vw, 72px); line-height: 1.05; margin-bottom: 24px; }
+    p { max-width: 60ch; }
+    .label { font: 12px ui-monospace, monospace; text-transform: uppercase; opacity: .5; margin-bottom: 16px; }
+    .mask { overflow: hidden; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+    .card { height: 220px; background: #111; border-radius: 8px; }
+    .card-mask { overflow: hidden; border-radius: 8px; }
+    .media { height: 70vh; overflow: hidden; border-radius: 8px; margin-top: 32px; }
+    .media img { width: 100%; height: 130%; object-fit: cover; display: block; }
+    .clip { height: 60vh; overflow: hidden; border-radius: 8px; margin-top: 32px; }
+    .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stat { font-size: 96px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <section>
+    <div class="label">words · on load</div>
+    <h1 data-motion="words" data-motion-on="load">Motion with purpose</h1>
+    <div class="mask" style="margin-top:32px">
+      <p data-motion="slide-up" data-motion-on="load" data-motion-delay="0.3">slide-up · on load, 0.3s after the heading</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">words + lines · on scroll, replays</div>
+    <h2 data-motion="words">Headings rise word by word</h2>
+    <p data-motion="lines">Paragraphs reveal line by line behind masks. Scroll back up until this is out of view, then come down again and it plays again. Resize the window and the lines re-split and rebuild without losing their place.</p>
+  </section>
+
+  <section>
+    <div class="label">children-fade</div>
+    <div class="grid" data-motion="children-fade">
+      <div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div>
+    </div>
+    <div class="label" style="margin-top:64px">children-slide-up · [data-motion-target] inside masks</div>
+    <div class="grid" data-motion="children-slide-up">
+      <div class="card-mask"><div class="card" data-motion-target></div></div>
+      <div class="card-mask"><div class="card" data-motion-target></div></div>
+      <div class="card-mask"><div class="card" data-motion-target></div></div>
+      <div class="card-mask"><div class="card" data-motion-target></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">clip-scale</div>
+    <div class="clip" data-motion="clip-scale">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600" alt="">
+    </div>
+  </section>
+
+  <section>
+    <div class="label">parallax · media inside an overflow: hidden wrapper</div>
+    <div class="media" data-motion="parallax" data-motion-amount="12">
+      <img data-motion-target src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600" alt="">
+    </div>
+  </section>
+
+  <section>
+    <div class="label">counter · fade</div>
+    <div class="stat" data-motion="counter">R1,250+</div>
+    <p data-motion="fade">A plain fade, for anything that shouldn't move.</p>
+    <p data-w-id="demo" data-motion="fade" style="margin-top:24px">This one has data-w-id, so Webflow Interactions own it and the system skips it.</p>
+  </section>
+
+  <!-- 2. GSAP: a page that already has it keeps its own. Remove these two lines
+       and the script loads GSAP itself. -->
+  <script src="../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+
+  <!-- 3. The system. In dev this runs the source; on a site it's dist/v1/motion.js -->
+  <script>window.motionConfig = { gsapBase: "../node_modules/gsap/dist/" };</script>
+  <script type="module" src="../src/cdn.js"></script>
+</body>
+</html>
