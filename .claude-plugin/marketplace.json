@@ -1,0 +1,11 @@
+{
+  "name": "demandflow",
+  "owner": { "name": "DemandFlow Studio" },
+  "plugins": [
+    {
+      "name": "demandflow-motion",
+      "source": "./",
+      "description": "Motion audit, motion pass and recipes in DemandFlow's house style."
+    }
+  ]
+}

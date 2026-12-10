@@ -1,0 +1,64 @@
+/* ==========================================================================
+   DemandFlow Motion: styles
+   ========================================================================== */
+
+/* No flash before animations start.
+   Only applies while <html> has .motion-loading, which the head snippet adds
+   and removes after 2.5s whatever happens. If the script never loads, content
+   still appears. The script removes it as soon as everything is set up. */
+html.motion-loading [data-motion]:not([data-motion="parallax"]) {
+  visibility: hidden;
+}
+
+/* Page transitions on every site (MOTION.md principle 8).
+   Cross-document View Transitions: same-origin page loads crossfade.
+   Browsers without support navigate normally. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
+}
+
+/* Masked transition: <html data-motion-transition="mask">.
+   The new page is revealed upward over the old one. */
+html[data-motion-transition="mask"]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-motion-transition="mask"]::view-transition-new(root) {
+  animation: motion-mask-in 1s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@keyframes motion-mask-in {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Debug overlay: add ?motion-debug to any URL. */
+html.motion-debug [data-motion] {
+  outline: 1px dashed #ff2bd6;
+  outline-offset: 2px;
+}
+
+html.motion-debug [data-motion]::before {
+  content: attr(data-motion);
+  position: absolute;
+  z-index: 9999;
+  padding: 1px 4px;
+  font: 11px/1.4 ui-monospace, monospace;
+  color: #fff;
+  background: #ff2bd6;
+  pointer-events: none;
+}

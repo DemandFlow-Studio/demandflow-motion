@@ -1,23 +1,32 @@
 {
-  "name": "animation-boilerplate",
+  "name": "demandflow-motion",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "DemandFlow's motion system: principles, tokens and plain-GSAP recipes driven by data-motion attributes. Works on Webflow, Astro or plain HTML.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./recipes/*": "./src/recipes/*.js",
+    "./motion.css": "./public/motion.css"
+  },
+  "files": ["src", "public"],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "peerDependencies": {
+    "gsap": ">=3.13.0",
+    "lenis": ">=1.1.0"
+  },
+  "peerDependenciesMeta": {
+    "lenis": { "optional": true }
+  },
   "devDependencies": {
+    "gsap": "^3.15.0",
     "terser": "^5.49.0",
     "vite": "^8.2.0"
   },
-  "dependencies": {
-    "gsap": "^3.15.0",
-    "lenis": "^1.3.25"
-  }
+  "license": "UNLICENSED",
+  "private": true
 }
