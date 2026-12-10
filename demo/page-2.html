@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-motion="paused">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DemandFlow Motion: page 2</title>
+  <!-- data-motion="paused" on <html> is a site's own switch here: the system must ignore it -->
+
+<!-- DemandFlow Motion: head snippet. Paste into <head> on EVERY page (the shared layout / site-wide head),
+     even if motion is only used on one page. It must be inline: it's needed at first paint. -->
+<style>
+@media (prefers-reduced-motion:no-preference){html.motion-loading [data-motion]:not([data-motion=parallax]):not([data-motion=magnetic]):not([data-motion=sheen]){visibility:hidden}}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+html[data-motion-transition=mask]::view-transition-old(root){animation:none}
+html[data-motion-transition=mask]::view-transition-new(root){animation:motion-mask-in 1s cubic-bezier(.19,1,.22,1) both}
+@keyframes motion-mask-in{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script>document.documentElement.classList.add("motion-loading");setTimeout(function(){document.documentElement.classList.remove("motion-loading")},2500)</script>
+
+  <link rel="stylesheet" href="../public/motion.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <nav class="nav"><a href="index.html">Home</a> <a href="page-2.html">Page 2</a></nav>
+  <section>
+    <div class="label">page 2</div>
+    <h1 data-motion="words" data-motion-on="load">Arrived with a transition</h1>
+  </section>
+
+  <!-- GSAP: a page that already has it keeps its own. Remove these and the script loads GSAP itself. -->
+  <script src="../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+  <script>window.motionConfig = { gsapBase: "../node_modules/gsap/dist/" };</script>
+  <script type="module" src="../src/cdn.js"></script>
+</body>
+</html>

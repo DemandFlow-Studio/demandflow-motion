@@ -1,50 +1,11 @@
 /* ==========================================================================
-   DemandFlow Motion: styles
+   DemandFlow Motion: optional styles
+   --------------------------------------------------------------------------
+   Everything needed at first paint (hiding [data-motion] until it's ready,
+   and the page transitions) lives in head.html, which is pasted inline into
+   every page's <head>. This file only holds the debug overlay, so it's safe
+   to load late or import from JS.
    ========================================================================== */
-
-/* No flash before animations start.
-   Only applies while <html> has .motion-loading, which the head snippet adds
-   and removes after 2.5s whatever happens. If the script never loads, content
-   still appears. The script removes it as soon as everything is set up. */
-html.motion-loading [data-motion]:not([data-motion="parallax"]) {
-  visibility: hidden;
-}
-
-/* Page transitions on every site (MOTION.md principle 8).
-   Cross-document View Transitions: same-origin page loads crossfade.
-   Browsers without support navigate normally. */
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.5s;
-  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
-}
-
-/* Masked transition: <html data-motion-transition="mask">.
-   The new page is revealed upward over the old one. */
-html[data-motion-transition="mask"]::view-transition-old(root) {
-  animation: none;
-}
-
-html[data-motion-transition="mask"]::view-transition-new(root) {
-  animation: motion-mask-in 1s cubic-bezier(0.19, 1, 0.22, 1) both;
-}
-
-@keyframes motion-mask-in {
-  from { clip-path: inset(100% 0 0 0); }
-  to { clip-path: inset(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
 
 /* Debug overlay: add ?motion-debug to any URL. */
 html.motion-debug [data-motion] {

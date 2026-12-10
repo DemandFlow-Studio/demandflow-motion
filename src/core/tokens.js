@@ -33,6 +33,11 @@ export const defaultTokens = {
     loose: 0.1,
   },
 
+  // Gaps between the parts of one moment (e.g. heading → paragraph in `intro`).
+  offset: {
+    follow: 0.15,
+  },
+
   // Extra delay before load animations start (e.g. after a preloader).
   loadDelay: 0,
 

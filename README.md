@@ -12,12 +12,7 @@ A way to add considered, premium motion to any site: Webflow, Astro or plain HTM
 
 ## Quick start (Webflow)
 
-**Site settings → Custom code → Head:**
-
-```html
-<script>document.documentElement.classList.add("motion-loading");setTimeout(function(){document.documentElement.classList.remove("motion-loading")},2500)</script>
-<link rel="stylesheet" href="https://demandflow-motion.pages.dev/v1/motion.css">
-```
+**Site settings → Custom code → Head:** paste the head snippet, [public/head.html](public/head.html), inline. It goes on every page: it hides `[data-motion]` until ready and turns on page transitions.
 
 **Footer (after any GSAP the site already loads):**
 
@@ -28,17 +23,20 @@ A way to add considered, premium motion to any site: Webflow, Astro or plain HTM
 Then add attributes in the Designer:
 
 ```html
-<h2 data-motion="words">Headings rise word by word</h2>
-<p data-motion="lines">Paragraphs reveal line by line.</p>
-<div data-motion="children-fade">…cards…</div>
+<div data-motion="intro">
+  <h2>Heading rises word by word</h2>
+  <p>The paragraph follows, line by line.</p>
+</div>
+<div data-motion="children-slide-up">…service rows…</div>
+<a data-motion="magnetic" href="/contact">Book a call</a>
 ```
 
-Page transitions are on as soon as the stylesheet is in.
+Page transitions are on as soon as the head snippet is on every page.
 
 ## How it behaves
 
 - **GSAP:** reuses the page's GSAP if there is one and loads only missing plugins, at the same version. If there's no GSAP, it loads one. It never adds a second copy.
-- **No flash, no lock-in:** `[data-motion]` elements are hidden only until setup finishes, and never for more than 2.5s. If the script fails, content still shows.
+- **No flash, no lock-in:** the inline head snippet hides `[data-motion]` only until setup finishes, never for more than 2.5s. If the script fails, content still shows. If setup runs late, anything already on screen finishes in place rather than hiding again.
 - **Reduced motion:** nothing animates, content shows as is.
 - **Webflow Interactions:** elements with `data-w-id` are skipped.
 - **Lenis:** off unless `<html data-motion-lenis>`.
@@ -67,7 +65,7 @@ Site-specific recipes register the same way and are used like built-in ones:
 ```bash
 npm install
 npm run dev     # open /demo/
-npm run build   # dist/v1/motion.js + motion.css
+npm run build   # dist/v1/ (motion.js, head.html, motion.css) + the npm tarball
 ```
 
 Cloudflare Pages builds and deploys every push to `main` (project `demandflow-motion`, build command `npm run build`, output directory `dist`), so files are served from `https://demandflow-motion.pages.dev/v1/`. `v1` stays backwards compatible. A breaking change ships as `v2` so live sites never change under anyone.

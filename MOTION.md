@@ -61,6 +61,18 @@ Reference: [hishaamfataar.com](https://hishaamfataar.com) uses view transitions 
 
 ---
 
+## Optional patterns
+
+### Footer easter egg
+
+A small interactive surprise in the footer, for the right sites. Examples: a cursor-lit emboss on the logo lockup, a lockup that breaks into pixels around the pointer and settles back, a logo that draws itself on hover.
+
+- **Fits:** friendly, bespoke brands and younger audiences.
+- **Doesn't fit:** conservative or enterprise audiences.
+- Pointer-only, never blocks content, and off under reduced motion.
+
+---
+
 ## Inspiration
 
 A starting point for ideas and new techniques. Add to it whenever you find a good reference.
