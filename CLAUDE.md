@@ -7,5 +7,6 @@ This is DemandFlow Motion: principles (MOTION.md), tokens, plain-GSAP recipes an
 - **Never bundle GSAP or Lenis** into `dist/`. The system reuses the page's copy or loads one.
 - **Tokens over numbers.** New recipes read eases, durations and staggers from tokens.
 - **`v1` is a promise.** Live sites load `/v1/`. Don't rename attributes or change recipe behaviour in a breaking way. That needs `v2`.
-- **Test in a browser** with `demo/`: with and without page GSAP, reduced motion, and a missing script (content must still show).
+- **Test in a browser** with `demo/`: with and without page GSAP, reduced motion, a missing script (content must still show), no flash under CPU throttling (dev and build), and a page transition to `demo/page-2.html`.
+- **Anything needed at first paint goes in `public/head.html`**, never only in `motion.css`.
 - Element targeting is by `data-*` attributes, never classes.

@@ -1,20 +1,21 @@
 // data-motion="words"  → headings: words rise behind line masks
 // data-motion="lines"  → paragraphs: lines rise behind their masks
-// Splitting is handled here, no separate data-split attribute. Text re-splits
-// on resize and the animation is rebuilt with it.
+// Splitting is handled for you (see splitAnimation in core/play.js): no
+// separate data-split attribute, re-splits on resize and at breakpoints.
 
 const BLOCKS = new Set(["P", "H1", "H2", "H3", "H4", "H5", "H6", "LI", "BLOCKQUOTE"]);
 
 // Rich text (several paragraphs in one block) splits each child, so nested
 // links and emphasis survive and lines break per paragraph.
-function splitTarget(el) {
+export function splitTarget(el) {
   const kids = [...el.children];
   return kids.length && kids.every((k) => BLOCKS.has(k.tagName)) ? kids : el;
 }
 
-export function words(el, m) {
+// Word reveal on any element(s). Used by `words` and `intro`.
+export function revealWords(target, m) {
   return m.split(
-    el,
+    target,
     { type: "words, lines", mask: "lines", wordsClass: "word", linesClass: "line" },
     (self) =>
       m.gsap.from(self.words, {
@@ -26,9 +27,10 @@ export function words(el, m) {
   );
 }
 
-export function lines(el, m) {
+// Line reveal on any element(s). Used by `lines` and `intro`.
+export function revealLines(target, m) {
   return m.split(
-    splitTarget(el),
+    target,
     { type: "lines", mask: "lines", linesClass: "line" },
     (self) =>
       m.gsap.from(self.lines, {
@@ -39,3 +41,6 @@ export function lines(el, m) {
       })
   );
 }
+
+export const words = (el, m) => revealWords(el, m);
+export const lines = (el, m) => revealLines(splitTarget(el), m);

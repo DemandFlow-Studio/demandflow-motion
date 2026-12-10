@@ -1,0 +1,12 @@
+<!-- DemandFlow Motion: head snippet. Paste into <head> on EVERY page (the shared layout / site-wide head),
+     even if motion is only used on one page. It must be inline: it's needed at first paint. -->
+<style>
+@media (prefers-reduced-motion:no-preference){html.motion-loading [data-motion]:not([data-motion=parallax]):not([data-motion=magnetic]):not([data-motion=sheen]){visibility:hidden}}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.19,1,.22,1)}
+html[data-motion-transition=mask]::view-transition-old(root){animation:none}
+html[data-motion-transition=mask]::view-transition-new(root){animation:motion-mask-in 1s cubic-bezier(.19,1,.22,1) both}
+@keyframes motion-mask-in{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script>document.documentElement.classList.add("motion-loading");setTimeout(function(){document.documentElement.classList.remove("motion-loading")},2500)</script>

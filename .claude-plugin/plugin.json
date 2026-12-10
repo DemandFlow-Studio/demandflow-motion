@@ -1,6 +1,6 @@
 {
   "name": "demandflow-motion",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "DemandFlow's motion system for Claude Code: audit a site's motion, plan and apply a motion pass in the house style, or add a single recipe.",
   "author": { "name": "DemandFlow Studio" }
 }

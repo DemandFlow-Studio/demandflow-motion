@@ -1,18 +1,22 @@
 {
   "name": "demandflow-motion",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "DemandFlow's motion system: principles, tokens and plain-GSAP recipes driven by data-motion attributes. Works on Webflow, Astro or plain HTML.",
   "type": "module",
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
     "./recipes/*": "./src/recipes/*.js",
-    "./motion.css": "./public/motion.css"
+    "./motion.css": "./public/motion.css",
+    "./head.html": "./public/head.html"
   },
-  "files": ["src", "public"],
+  "files": [
+    "src",
+    "public"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm pack --pack-destination dist --silent",
     "preview": "vite preview"
   },
   "peerDependencies": {
@@ -20,7 +24,9 @@
     "lenis": ">=1.1.0"
   },
   "peerDependenciesMeta": {
-    "lenis": { "optional": true }
+    "lenis": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "gsap": "^3.15.0",
