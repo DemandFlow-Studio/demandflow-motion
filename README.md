@@ -16,13 +16,13 @@ A way to add considered, premium motion to any site: Webflow, Astro or plain HTM
 
 ```html
 <script>document.documentElement.classList.add("motion-loading");setTimeout(function(){document.documentElement.classList.remove("motion-loading")},2500)</script>
-<link rel="stylesheet" href="https://demandflow-studio.github.io/demandflow-motion/v1/motion.css">
+<link rel="stylesheet" href="https://demandflow-motion.pages.dev/v1/motion.css">
 ```
 
 **Footer (after any GSAP the site already loads):**
 
 ```html
-<script src="https://demandflow-studio.github.io/demandflow-motion/v1/motion.js"></script>
+<script src="https://demandflow-motion.pages.dev/v1/motion.js"></script>
 ```
 
 Then add attributes in the Designer:
@@ -70,4 +70,4 @@ npm run dev     # open /demo/
 npm run build   # dist/v1/motion.js + motion.css
 ```
 
-Pushing to `main` publishes `dist/` to GitHub Pages. `v1` stays backwards compatible. A breaking change ships as `v2` so live sites never change under anyone.
+Cloudflare Pages builds and deploys every push to `main` (project `demandflow-motion`, build command `npm run build`, output directory `dist`), so files are served from `https://demandflow-motion.pages.dev/v1/`. `v1` stays backwards compatible. A breaking change ships as `v2` so live sites never change under anyone.

@@ -27,7 +27,7 @@ Also read when relevant:
 ## Detecting the site's situation
 
 - **A. Repo build:** an Astro/Vite/HTML project in the working directory.
-- **B. Webflow with external main.js:** the live page loads a script from `*.pages.dev` or similar that holds the site's custom code.
+- **B. Webflow with external main.js:** the live page loads a script from `*.pages.dev` or similar that holds the site's custom code (not counting `demandflow-motion.pages.dev`, which is this system).
 - **C. Webflow with only embeds:** no external custom script, custom code in inline `<script>` tags.
 
 To inspect a live page, use a browser tool and read `document.scripts`, `window.gsap?.version`, the loaded GSAP plugins, `window.lenis`, the `[data-w-id]` count and any existing `data-motion` / `data-anim-*` attributes.

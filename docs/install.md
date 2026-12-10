@@ -38,13 +38,13 @@ Head:
 
 ```html
 <script>document.documentElement.classList.add("motion-loading");setTimeout(function(){document.documentElement.classList.remove("motion-loading")},2500)</script>
-<link rel="stylesheet" href="https://demandflow-studio.github.io/demandflow-motion/v1/motion.css">
+<link rel="stylesheet" href="https://demandflow-motion.pages.dev/v1/motion.css">
 ```
 
 Footer:
 
 ```html
-<script src="https://demandflow-studio.github.io/demandflow-motion/v1/motion.js"></script>
+<script src="https://demandflow-motion.pages.dev/v1/motion.js"></script>
 ```
 
 Optional, before `motion.js`:
